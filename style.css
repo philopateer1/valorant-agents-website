@@ -80,7 +80,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* All Button Styles */
 #all {
     background: linear-gradient(145deg, #ffcc00, #ffb300);
     color: #ffffff;
@@ -96,6 +95,11 @@ body {
     background: linear-gradient(145deg, #ffb300, #ffcc00);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255, 204, 0, 0.4);
+}
+
+.allDiv{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
 }
 
 .button-flex button,
