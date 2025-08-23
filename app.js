@@ -18,10 +18,13 @@ async function dataManipulation(agents) {
   try {
     let data = await agents;
     let agentData = await data.data;
-    let id = 0
     agentData.forEach((agent) => {
-      id += 1;
-      let {displayName: displayName,isPlayableCharacter: playable,role : role,displayIcon = displayIcon} = agent;
+      let {
+        displayName: displayName,
+        isPlayableCharacter: playable,
+        role: role,
+        displayIcon = displayIcon,
+      } = agent;
       if (playable == false) {
         return;
       } else {
@@ -32,12 +35,79 @@ async function dataManipulation(agents) {
         roleH.textContent = role?.displayName;
         let characterImg = document.createElement("img");
         characterImg.src = displayIcon;
+        let roleImg = document.createElement("img");
+        roleImg.src = role?.displayIcon;
+        roleImg.style.width = "3rem";
+        roleImg.style.height = "3rem";
 
-        card.className = "card";
-        card.append(characterImg,name, roleH);
+        card.classList.add("card", role?.displayName);
+        card.append(characterImg, name, roleH, roleImg);
         let body = document.querySelector("body");
         body.append(card);
+
+        let duelistBtn = document.getElementById("duelist");
+        let sentinelBtn = document.getElementById("sentinel");
+        let initiatorBtn = document.getElementById("initiator");
+        let controllerBtn = document.getElementById("controller");
+        let allBtn = document.getElementById("all");
+        duelistBtn.addEventListener("click", () => {
+          if (
+            card.classList.contains("Initiator") ||
+            card.classList.contains("Sentinel") ||
+            card.classList.contains("Controller")
+          ) {
+            card.classList.add("invisible");
+          } else {
+            card.classList.remove("invisible");
+          }
+        });
+        sentinelBtn.addEventListener("click", () => {
+          if (
+            card.classList.contains("Initiator") ||
+            card.classList.contains("Duelist") ||
+            card.classList.contains("Controller")
+          ) {
+            card.classList.add("invisible");
+          } else {
+            card.classList.remove("invisible");
+          }
+        });
+        initiatorBtn.addEventListener("click", () => {
+          if (
+            card.classList.contains("Sentinel") ||
+            card.classList.contains("Duelist") ||
+            card.classList.contains("Controller")
+          ) {
+            card.classList.add("invisible");
+          } else {
+            card.classList.remove("invisible");
+          }
+        });
+        controllerBtn.addEventListener("click", () => {
+          if (
+            card.classList.contains("Initiator") ||
+            card.classList.contains("Duelist") ||
+            card.classList.contains("Sentinel")
+          ) {
+            card.classList.add("invisible");
+          } else {
+            card.classList.remove("invisible");
+          }
+        });
+        allBtn.addEventListener("click", () => {
+          card.classList.remove("invisible");
+        });
       }
+    });
+    let randomBtn = document.getElementById("randomChoose");
+    randomBtn.addEventListener("click", async () => {
+      const allCards = document.querySelectorAll(".card");
+      allCards.forEach((card) => card.classList.add("invisible"));
+
+      const randomIndex = Math.floor(Math.random() * allCards.length);
+      const selectedCard = allCards[randomIndex];
+
+      selectedCard.classList.remove("invisible");
     });
   } catch (error) {
     console.error(error);
