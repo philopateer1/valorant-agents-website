@@ -11,16 +11,25 @@
         <h1 class="title">VALORANT AGENTS</h1>
         <p class="subtitle">Explore all playable agents and their roles</p>
 </header>
-<div class="button-flex">
-    <h1>Random agent selector</h1>
-    <button id="randomChoose">random</button>
-</div>
 <div class="buttons-flex">
     <button id="duelist"><img width="40rem" height="40rem" src="assets/duelist.png"></button>
     <button id="sentinel"><img width="40rem" height="40rem" src="assets/sentinel.png"></button>
     <button id="initiator"><img width="40rem" height="40rem" src="assets/initiator.png"></button>
     <button id="controller"><img width="40rem" height="40rem" src="assets/controller.png"></button>
-    <div class="allDiv"><button id="all">all</button></div>
+    <button id="all">all</button>
+    <button id="randomChoose">random</button>
 </div>
-<body class="agents-grid"></body>
+<body class="agents-grid">
+    <!-- Single modal for all agents -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h1 id="modal-title"></h1>
+            <h2 id="modal-role"></h2>
+            <p id="modal-description"></p>
+            <h2>Abilities:</h2>
+            <div id="abilities-container"></div>
+        </div>
+    </div>
+</body>
 </html>
